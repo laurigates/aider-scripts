@@ -16,19 +16,19 @@ mkdir -p docs
 generate_document() {
   local filepath="$1"
   local prompt="$2"
-  
+
   # Ensure the file exists
   touch "${filepath}"
-  
+
   echo "Generating ${filepath}..."
-  
+
   # Run aider non-interactively
   aider "${filepath}" --message "${prompt}" --yes-always --no-auto-commits
-  
+
   # Add and commit the file
   git add "${filepath}"
   git commit -m "AI: Create ${filepath}"
-  
+
   echo "${filepath} created and committed."
   echo "----------------------------------------"
 }
